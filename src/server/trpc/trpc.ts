@@ -37,6 +37,20 @@ export const protectedProcedure = t.procedure.use(({ ctx, next }) => {
   });
 });
 
+export const customerProcedure = protectedProcedure.use(({ ctx, next }) => {
+  if (ctx.session.user.role !== "customer") {
+    throw new TRPCError({ code: "FORBIDDEN" });
+  }
+  return next({ ctx });
+});
+
+export const adminProcedure = protectedProcedure.use(({ ctx, next }) => {
+  if (ctx.session.user.role !== "admin") {
+    throw new TRPCError({ code: "FORBIDDEN" });
+  }
+  return next({ ctx });
+});
+
 // Candidates should build customerProcedure / adminProcedure on top of protectedProcedure.
 // Example (do not use these directly — candidate adds them):
 //

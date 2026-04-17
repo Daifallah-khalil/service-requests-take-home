@@ -1,8 +1,8 @@
-import { createTRPCRouter } from "./trpc";
+import { createTRPCRouter } from "~/server/trpc/trpc";
+import { serviceRequestsRouter } from "~/server/trpc/routers/serviceRequests";
 
 export const appRouter = createTRPCRouter({
-  // Candidates add routers here, e.g.:
-  //   serviceRequests: serviceRequestsRouter,
+  serviceRequests: serviceRequestsRouter,
 });
 
 export type AppRouter = typeof appRouter;

@@ -1,0 +1,54 @@
+### PR Description Template
+
+
+## Approach
+I built the foundation using Drizzle ORM and tRPC, implementing custom procedures to enforce role-based security and field-level visibility at the query layer. After establishing the backend and link the relations togather, I constructed the UI and focused on quality by adding robust error handling, empty states, and centralized status-transition logic.
+
+## Trade-offs
+SQL Filtering: I filtered "internal" comments at the database level rather than the UI to ensure sensitive data never reaches the client's browser.
+
+Centralized Logic: I used a standalone canTransition function to keep business rules testable and decoupled from the API handlers.
+
+Simplicity over Polish: I prioritized meeting the security and architectural "gates" over complex animations to ensure a stable, compliant core.
+
+## What I'd do next with more time
+File Attachments: Integrate a storage provider to allow users to upload screenshots or logs directly to their requests.
+
+Real-time Notifications: Implement tRPC subscriptions to alert admins immediately of new high-priority tickets.
+
+Advanced Analytics: Expand the dashboard with historical trend charts and KPIs .
+
+Automated Testing.
+
+## How to run
+# 1. Install
+pnpm install
+
+# 2. Start Postgres
+docker compose up -d
+
+# 3. Configure env
+cp .env.example .env
+
+# 4. Create tables and seed
+pnpm db:push
+pnpm db:seed
+
+# 5. Run the app
+pnpm dev
+
+# 6. Run tests
+pnpm test
+
+# 7. Typecheck and lint
+pnpm typecheck
+pnpm lint 
+
+Then open http://localhost:3000.
+
+
+## Time spent
+~22 hours.
+```
+
+---
