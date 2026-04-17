@@ -2,11 +2,12 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  color-scheme: light;
+* {
+  box-sizing: border-box;
 }
 
-html,
 body {
-  @apply bg-white text-neutral-900 antialiased;
+  background: #f8fafc;
+  color: #0f172a;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
